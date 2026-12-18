@@ -3,7 +3,6 @@ import Header from './components/Header.jsx';
 import ChatArea from './components/ChatArea.jsx';
 import WhyPanel from './components/WhyPanel.jsx';
 import MemoryPanel from './components/MemoryPanel.jsx';
-import { MessageIcon, ClipboardIcon } from './components/Icons.jsx';
 import { MOCK_GREETING } from './mock/mockData.js';
 import { sendMessage, createNewSessionId } from './services/api.js';
 
@@ -147,15 +146,13 @@ export default function App() {
           className={`tab-btn ${mobileView === 'chat' ? 'active' : ''}`}
           onClick={() => setMobileView('chat')}
         >
-          <MessageIcon />
-          <span>Chat</span>
+          Chat
         </button>
         <button
           className={`tab-btn ${mobileView === 'info' ? 'active' : ''}`}
           onClick={() => setMobileView('info')}
         >
-          <ClipboardIcon />
-          <span>Info &amp; Penjelasan {explanation.length > 0 ? `(${explanation.length})` : ''}</span>
+          Info &amp; penjelasan {explanation.length > 0 ? `(${explanation.length})` : ''}
         </button>
       </div>
 
@@ -181,13 +178,13 @@ export default function App() {
               className={`tab-btn ${activeTab === 'memory' ? 'active' : ''}`}
               onClick={() => setActiveTab('memory')}
             >
-              Memori Kerja ({facts.length})
+              Memori kerja ({facts.length})
             </button>
             <button
               className={`tab-btn ${activeTab === 'why' ? 'active' : ''}`}
               onClick={() => setActiveTab('why')}
             >
-              Mengapa Jawaban Ini? {explanation.length > 0 ? `(${explanation.length})` : ''}
+              Mengapa jawaban ini? {explanation.length > 0 ? `(${explanation.length})` : ''}
             </button>
           </div>
 

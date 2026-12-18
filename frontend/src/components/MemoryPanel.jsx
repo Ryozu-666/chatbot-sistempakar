@@ -11,29 +11,22 @@ const formatValueLabel = (str) =>
   typeof str === 'string' ? str.replace(/_/g, ' ') : str;
 
 export default function MemoryPanel({ facts = [], recentFacts = [], onCorrectFact }) {
-  // Pisahkan fakta ronde (input konteks motor) dan saran (diagnosis/rekomendasi)
   const rondeFacts = facts.filter((f) => f.object === 'ronde');
   const saranFacts = facts.filter((f) => f.object === 'saran');
 
-  // Cari atribut wajib yang belum ada
   const knownRondeAttrs = new Set(rondeFacts.map((f) => f.attribute));
   const missingAttrs = REQUIRED_ATTRS.filter((attr) => !knownRondeAttrs.has(attr));
 
   return (
     <div>
-      <div style={{ marginBottom: '14px' }}>
-        <h2 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-main)' }}>
-          Memori Kerja Sesi (Working Memory)
-        </h2>
-        <p style={{ fontSize: '11px', color: 'var(--text-dim)', marginTop: '2px' }}>
-          Fakta aktif OAV (Object-Attribute-Value) yang terdeteksi dalam konsultasi ini.
-        </p>
-      </div>
+      <h2 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-main)', marginBottom: '14px' }}>
+        Memori kerja
+      </h2>
 
       {/* Tabel Fakta Konteks Motor */}
       <div style={{ marginBottom: '20px' }}>
         <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '6px' }}>
-          Kondisi Motor &amp; Gejala
+          Kondisi motor &amp; gejala
         </div>
         <table className="memory-table">
           <thead>
@@ -65,7 +58,6 @@ export default function MemoryPanel({ facts = [], recentFacts = [], onCorrectFac
               );
             })}
 
-            {/* Tampilkan atribut wajib yang belum diketahui */}
             {missingAttrs.map((attr) => (
               <tr key={attr} className="fact-row missing">
                 <td style={{ fontWeight: 600 }}>{formatAttrLabel(attr)}</td>
@@ -84,7 +76,7 @@ export default function MemoryPanel({ facts = [], recentFacts = [], onCorrectFac
       {saranFacts.length > 0 && (
         <div>
           <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)', marginBottom: '6px' }}>
-            Kesimpulan Terinferensi
+            Kesimpulan inferensi
           </div>
           <table className="memory-table">
             <thead>
@@ -111,4 +103,3 @@ export default function MemoryPanel({ facts = [], recentFacts = [], onCorrectFac
     </div>
   );
 }
-

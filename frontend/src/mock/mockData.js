@@ -6,15 +6,14 @@ export const MOCK_GREETING = {
   id: "greeting",
   sender: "system",
   status: "greeting",
-  text: `Selamat datang di MotoDoctor AI (Pakar Diagnosis Mesin Motor 4-Tak).
-Ceritakan keluhan motor Anda untuk mengetahui perkiraan kerusakan, tingkat urgensi keselamatan, dan langkah penanganan yang aman.
+  text: `Ceritakan keluhan motor 4-tak Anda untuk mengetahui perkiraan kerusakan, tingkat urgensi keselamatan, dan langkah penanganan yang aman.
 
 Contoh keluhan:
 - "Motor matic saya brebet pas ditarik gas (saat akselerasi)"
 - "Vario tarikan berat dan bergetar (gredek) waktu digas"
 - "Mesin motor sangat panas dan lampu indikator menyala"
 
-Rekomendasi disusun berdasarkan Buku Manual Pemilik & Panduan Servis Resmi Pabrikan. Demi keselamatan, hindari membongkar sistem injeksi, kelistrikan, atau rem sendiri.`,
+Rekomendasi merujuk pada Buku Manual Pemilik & Panduan Servis Resmi Pabrikan. Hindari membongkar sistem injeksi, kelistrikan, atau rem sendiri.`,
   time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
   facts: [],
   explanation: [],

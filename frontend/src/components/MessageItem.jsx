@@ -1,5 +1,4 @@
 import React from 'react';
-import { SearchIcon, RefreshIcon } from './Icons.jsx';
 
 export default function MessageItem({
   message,
@@ -43,25 +42,15 @@ export default function MessageItem({
     return text.replace(/([a-zA-Z0-9]+)_([a-zA-Z0-9]+)/g, '$1 $2');
   };
 
-  const urgensiDotColor =
-    urgensiVal === 'berhenti_sekarang'
-      ? 'var(--danger)'
-      : urgensiVal === 'segera_periksa'
-      ? 'var(--warning)'
-      : 'var(--success)';
-
   return (
     <div className={`message-bubble-wrapper ${isUser ? 'user' : 'system'}`}>
       <div className={`message-bubble ${isUser ? 'user' : 'system'} ${statusClass}`}>
         {/* Badge Urgensi Keselamatan Khusus Status Final */}
         {status === 'final' && urgensiVal && (
           <div className={`urgensi-badge ${urgensiVal}`}>
-            <span className="status-dot" style={{ backgroundColor: urgensiDotColor }} />
-            <span>
-              {urgensiVal === 'berhenti_sekarang' && 'URGENSI: BERHENTI SEKARANG & MATIKAN MESIN'}
-              {urgensiVal === 'segera_periksa' && 'URGENSI: SEGERA PERIKSA KE BENGKEL'}
-              {urgensiVal === 'aman_lanjut' && 'URGENSI: AMAN LANJUT BERKENDARA'}
-            </span>
+            {urgensiVal === 'berhenti_sekarang' && 'URGENSI: BERHENTI SEKARANG & MATIKAN MESIN'}
+            {urgensiVal === 'segera_periksa' && 'URGENSI: SEGERA PERIKSA KE BENGKEL'}
+            {urgensiVal === 'aman_lanjut' && 'URGENSI: AMAN LANJUT BERKENDARA'}
           </div>
         )}
 
@@ -92,16 +81,14 @@ export default function MessageItem({
               onClick={onToggleWhy}
               title="Buka rincian aturan dan alasan sistem pakar"
             >
-              <SearchIcon />
-              <span>Mengapa jawaban ini?</span>
+              Mengapa jawaban ini?
             </button>
             <button
               className="btn-action"
               onClick={onNewSession}
               title="Mulai konsultasi motor baru"
             >
-              <RefreshIcon />
-              <span>Konsultasi baru</span>
+              Konsultasi baru
             </button>
           </div>
         )}
@@ -110,8 +97,7 @@ export default function MessageItem({
         {status === 'error' && onRetry && (
           <div style={{ marginTop: '8px' }}>
             <button className="btn-action primary" onClick={onRetry}>
-              <RefreshIcon />
-              <span>Coba lagi</span>
+              Coba lagi
             </button>
           </div>
         )}

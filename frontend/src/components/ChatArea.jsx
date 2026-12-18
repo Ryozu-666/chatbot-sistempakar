@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import MessageItem from './MessageItem.jsx';
-import { ArrowRightIcon } from './Icons.jsx';
 
 const SAMPLE_QUESTIONS = [
   "Motor matic brebet pas ditarik gas",
@@ -95,9 +94,8 @@ export default function ChatArea({
         {/* Indikator Sedang Memproses */}
         {isProcessing && (
           <div className="message-bubble-wrapper system">
-            <div className="message-bubble system" style={{ color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span className="status-dot" style={{ backgroundColor: 'var(--accent)' }} />
-              <span>Menganalisis keluhan berdasarkan basis pengetahuan...</span>
+            <div className="message-bubble system" style={{ color: 'var(--text-muted)' }}>
+              Menganalisis keluhan...
             </div>
           </div>
         )}
@@ -110,7 +108,7 @@ export default function ChatArea({
         {/* Quick Suggestion Chips */}
         {messages.length <= 2 && (
           <div className="quick-chips-wrapper">
-            <span className="quick-chips-label">Contoh keluhan:</span>
+            <span className="quick-chips-label">Contoh:</span>
             {SAMPLE_QUESTIONS.map((q, idx) => (
               <button
                 key={idx}
@@ -128,7 +126,7 @@ export default function ChatArea({
         <form onSubmit={handleSubmit} className="input-wrapper">
           <textarea
             className="chat-textarea"
-            placeholder={isProcessing ? 'Menunggu respons diagnosis...' : 'Ketik keluhan motor Anda (misal: Honda Beat brebet saat hujan)...'}
+            placeholder={isProcessing ? 'Menunggu respons...' : 'Tulis keluhan motor (misal: Honda Beat brebet saat hujan)'}
             value={inputText}
             onChange={(e) => setInputText(e.target.value.slice(0, 500))}
             onKeyDown={handleKeyDown}
@@ -140,21 +138,19 @@ export default function ChatArea({
             type="submit"
             className="btn-send"
             disabled={!inputText.trim() || isProcessing}
-            title="Kirim pesan (Enter)"
+            title="Kirim pesan"
           >
-            <span>Kirim</span>
-            <ArrowRightIcon />
+            Kirim
           </button>
         </form>
 
-        <div className="input-footer">
-          <span>Tekan <strong>Enter</strong> untuk mengirim, <strong>Shift+Enter</strong> untuk baris baru</span>
-          {isNearLimit && (
+        {isNearLimit && (
+          <div className="input-footer">
             <span style={{ color: charCount >= 490 ? 'var(--danger)' : 'var(--warning)', fontWeight: 600 }}>
               {charCount} / 500 karakter
             </span>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );

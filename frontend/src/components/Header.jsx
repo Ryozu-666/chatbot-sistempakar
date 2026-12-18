@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { WrenchIcon, BookIcon, RefreshIcon } from './Icons.jsx';
 
 export default function Header({ meta, onNewSession }) {
   const [showTooltip, setShowTooltip] = useState(false);
@@ -7,28 +6,21 @@ export default function Header({ meta, onNewSession }) {
   const isLLM = meta?.modeLLM === 'llm';
   const modeText = isLLM ? 'Mode: AI / LLM' : 'Mode: Rule Engine';
   const modeDesc = isLLM
-    ? 'LLM aktif untuk ekstraksi keluhan bahasa alami dan penyusunan teks penjelasan. Keputusan diagnosis tetap 100% ditentukan oleh mesin inferensi Forward Chaining.'
-    : 'Mode fallback aktif menggunakan pencocokan kata kunci dan templat. Mesin diagnosis aturan tetap berjalan normal.';
+    ? 'LLM mengekstrak keluhan dan menyusun teks penjelasan. Keputusan diagnosis ditentukan mesin Forward Chaining.'
+    : 'Mode fallback memakai pencocokan kata kunci dan templat. Mesin diagnosis aturan tetap aktif.';
 
   return (
     <header className="app-header">
       <div className="brand-section">
-        <div className="brand-icon-wrapper">
-          <WrenchIcon />
-        </div>
         <div className="brand-info">
-          <div className="brand-title-row">
-            <h1 className="brand-title">MotoDoctor AI</h1>
-            <span className="brand-badge">Sistem Pakar</span>
-          </div>
-          <span className="brand-subtitle">Diagnosis Kerusakan Motor Matic &amp; Bebek 4-Tak</span>
+          <h1 className="brand-title">MotoDoctor AI</h1>
+          <span className="brand-subtitle">Diagnosis kerusakan motor 4-tak</span>
         </div>
       </div>
 
       <div className="header-meta">
-        <span className="meta-pill" title="Sumber pengetahuan &amp; tanggal pembaruan">
-          <BookIcon />
-          <span>{meta?.sumber ? `${meta.sumber} (${meta?.tanggalData || '2026-10-30'})` : `Buku Manual Pabrikan & Jurnal (${meta?.tanggalData || '2026-10-30'})`}</span>
+        <span className="meta-pill" title="Sumber pengetahuan dan tanggal pembaruan">
+          {meta?.sumber ? `${meta.sumber} (${meta?.tanggalData || '2026-10-30'})` : `Buku Manual Pabrikan (${meta?.tanggalData || '2026-10-30'})`}
         </span>
 
         <div
@@ -73,10 +65,9 @@ export default function Header({ meta, onNewSession }) {
         <button
           className="btn-new-session"
           onClick={onNewSession}
-          title="Mulai konsultasi diagnosis baru dari awal"
+          title="Mulai konsultasi diagnosis baru"
         >
-          <RefreshIcon />
-          <span>Konsultasi Baru</span>
+          Konsultasi baru
         </button>
       </div>
     </header>

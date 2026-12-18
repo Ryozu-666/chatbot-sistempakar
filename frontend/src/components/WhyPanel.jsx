@@ -1,18 +1,14 @@
 import React from 'react';
-import { CogIcon, AlertIcon } from './Icons.jsx';
 
 export default function WhyPanel({ explanation, onClose }) {
   if (!explanation || explanation.length === 0) {
     return (
-      <div style={{ color: 'var(--text-muted)', fontSize: '13px', padding: '28px 16px', textAlign: 'center' }}>
-        <div style={{ color: 'var(--text-dim)', marginBottom: '10px', display: 'flex', justifyContent: 'center' }}>
-          <CogIcon className="icon-inline" />
-        </div>
+      <div style={{ color: 'var(--text-muted)', fontSize: '13px', padding: '24px 16px' }}>
         <p style={{ fontWeight: 600, color: 'var(--text-main)', fontSize: '13px' }}>
-          Belum ada aturan inferensi yang terpicu.
+          Belum ada aturan yang terpicu.
         </p>
-        <p style={{ marginTop: '6px', fontSize: '12px', color: 'var(--text-dim)', maxWidth: '300px', margin: '6px auto 0' }}>
-          Sampaikan keluhan motor Anda (tipe motor, gejala utama, dan kondisi saat terjadi) untuk melihat jejak penalaran Forward Chaining.
+        <p style={{ marginTop: '6px', fontSize: '12px', color: 'var(--text-dim)' }}>
+          Sebutkan tipe motor, gejala utama, dan kondisi kemunculannya untuk melihat jejak inferensi.
         </p>
       </div>
     );
@@ -75,7 +71,7 @@ export default function WhyPanel({ explanation, onClose }) {
             </div>
 
             {/* Fakta Pemicu */}
-            <div className="card-section-label">Fakta Pemicu (Kondisi IF Terpenuhi)</div>
+            <div className="card-section-label">Fakta pemicu</div>
             <div>
               {item.triggerFacts && item.triggerFacts.length > 0 ? (
                 item.triggerFacts.map((f, fIdx) => (
@@ -89,22 +85,19 @@ export default function WhyPanel({ explanation, onClose }) {
             </div>
 
             {/* Kesimpulan */}
-            <div className="card-section-label">Kesimpulan Diagnosis (THEN)</div>
+            <div className="card-section-label">Kesimpulan</div>
             <div className="card-text" style={{ color: 'var(--text-main)', fontWeight: 600, padding: '2px 0' }}>
               {(item.conclusion?.attribute || '').replace(/_/g, ' ').toUpperCase()}: {typeof item.conclusion?.value === 'string' ? item.conclusion.value.replace(/_/g, ' ') : item.conclusion?.value}
             </div>
 
             {/* Alasan */}
-            <div className="card-section-label">Basis Logika Mekanik</div>
+            <div className="card-section-label">Alasan mekanik</div>
             <div className="card-text">{item.reason}</div>
 
             {/* Penanda Perlu Verifikasi */}
             {item.needsReview && (
-              <div className="review-warning-box" style={{ display: 'flex', alignItems: 'flex-start', gap: '6px' }}>
-                <AlertIcon />
-                <span>
-                  Aturan ini berstatus <strong>perlu verifikasi pakar</strong>. Rekomendasi teknis belum divalidasi resmi oleh mekanik bengkel resmi.
-                </span>
+              <div className="review-warning-box">
+                Aturan ini berstatus <strong>perlu verifikasi pakar</strong>. Rekomendasi belum divalidasi mekanik resmi.
               </div>
             )}
           </div>
