@@ -1,0 +1,21 @@
+# Environment & Secrets (JANGAN di-commit)
+.env
+backend/.env
+*.local
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node & Frontend build
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log

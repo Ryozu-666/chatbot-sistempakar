@@ -1,0 +1,791 @@
+{
+  "metadata": {
+    "version": "1.2.0",
+    "sumber_pengetahuan": "Buku Manual Pemilik & Panduan Servis Resmi Pabrikan 4-Tak Injeksi, Wawancara Mekanik Bersertifikat",
+    "last_updated": "2026-12-18",
+    "author": "Pakar Diagnosis Mesin Motor",
+    "deskripsi": "Basis pengetahuan komprehensif diagnosis mesin motor 4-tak injeksi & karburator (fokus matic, bebek, sport). Mencakup kondisi cuaca hujan, akselerasi, idle, mesin dingin, dan mesin panas dengan penekanan keselamatan berkendara."
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "nama": "Injektor atau Filter Udara Kotor saat Akselerasi",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "eq", "value": "matic"},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "brebet"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_akselerasi"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Penyumbatan lubang injektor atau filter udara kotor sehingga pasokan bahan bakar dan udara terganggu saat gas dibuka"},
+      "cf": 0.85,
+      "alasan": "Saat tuas gas ditarik, debit udara meningkat namun lubang injektor yang tersumbat deposit atau filter udara kotor membuat rasio campuran bahan bakar terlalu miskin (lean), memicu gejala tersendat.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R02",
+      "nama": "Keausan Roller atau V-Belt Transmisi CVT",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "eq", "value": "matic"},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "tarikan_berat"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_akselerasi"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Keausan roller CVT (peyang) atau penipisan sabuk V-Belt transmisi otomatis"},
+      "cf": 0.88,
+      "alasan": "Roller yang tidak lagi bulat menghambat pergerakan movable drive face, menyebabkan rasio transmisi lambat membesar dan tenaga mesin tertahan saat akselerasi.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R03",
+      "nama": "Kopling Ganda CVT Berdebu (Gredek Tarikan Awal)",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "eq", "value": "matic"},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "suara_kasar"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_idle"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Penumpukan debu kampas kopling ganda di dalam mangkok CVT (gejala gredek tarikan awal)"},
+      "cf": 0.85,
+      "alasan": "Debu sisa gesekan kampas kopling dan mangkok CVT mengurangi friksi saat sepatu kopling mulai menempel, menimbulkan getaran dan suara gemuruh di putaran rendah.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R04",
+      "nama": "Busi Lemah atau Baterai (Aki) Menurun saat Mesin Dingin",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "eq", "value": "matic"},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "susah_start"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "mesin_dingin"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Penurunan percikan api busi (elektroda aus) atau tegangan aki melemah di bawah 12.4V"},
+      "cf": 0.84,
+      "alasan": "Mesin dingin membutuhkan campuran bahan bakar lebih kaya dan percikan api elektroda busi yang kuat serta putaran starter elektrik yang bertenaga dari aki.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R05",
+      "nama": "Cangkok Busi / Koil Bocor Terkena Air Hujan",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "mati_mendadak"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_hujan"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Kebocoran arus tegangan tinggi pada cop/cangkok busi atau koil pengapian akibat rembesan air"},
+      "cf": 0.90,
+      "alasan": "Karet pelindung cangkok busi yang getas membuat air hujan merembes dan membiaskan loncatan tegangan tinggi busi ke massa rangka, mematikan pengapian seketika.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R06",
+      "nama": "[KESELAMATAN] Overheating Kritis Mesin / Indikator Suhu Menyala",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "mesin_panas"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "in", "value": ["mesin_panas", "saat_idle"]},
+        {"object": "ronde", "attribute": "lampu_indikator","op": "eq", "value": "ya"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Overheating kritis mesin akibat kegagalan sirkulasi air radiator atau oli mesin kering"},
+      "cf": 0.96,
+      "alasan": "Lampu indikator suhu/radiator menyala menandakan temperatur coolant melampaui batas aman (>105°C). Risiko macet piston silinder dan kepala silinder melengkung.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R07",
+      "nama": "[KESELAMATAN] Indikasi Kebocoran Saluran Bahan Bakar",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "mesin_panas"},
+        {"object": "ronde", "attribute": "detail_gejala",  "op": "eq", "value": "bau_bensin"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Bahaya potensi kebocoran selang bahan bakar bertekanan tinggi (high pressure hose) atau seal injektor"},
+      "cf": 0.95,
+      "alasan": "Aroma bensin menyengat di sekitar ruang mesin panas sangat berbahaya karena uap bensin dapat tersulut percikan kelistrikan atau knalpot dan memicu kebakaran.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R08",
+      "nama": "Keausan Ring Piston / Silinder (Asap Putih Knalpot)",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "asap_knalpot"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "mesin_panas"},
+        {"object": "ronde", "attribute": "detail_gejala",  "op": "eq", "value": "asap_putih"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Keausan ring piston, dinding silinder, atau seal klep bocor sehingga oli mesin masuk ruang bakar"},
+      "cf": 0.88,
+      "alasan": "Oli 4-tak yang lolos melewati ring kompresi atau seal payung klep akan terbakar bersama bensin dan menghasilkan asap putih kebiruan dari knalpot serta mengurangi volume oli mesin.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R09",
+      "nama": "Rantai Keteng / Setelan Klep Kendur dengan Oli Lama",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "suara_kasar"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "mesin_panas"},
+        {"object": "ronde", "attribute": "detail_gejala",  "op": "eq", "value": "klotok_klotok"},
+        {"object": "ronde", "attribute": "kondisi_oli",    "op": "eq", "value": "lama"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Rantai keteng (timing chain) kendur, lifter tensioner melemah, atau celah klep longgar dipicu penurunan viskositas oli"},
+      "cf": 0.86,
+      "alasan": "Oli yang sudah lama kehilangan daya redam dan viskositas pelumasan, membuat gesekan rantai keteng pada tensioner guide berbunyi klotok-klotok tajam saat mesin panas.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R10",
+      "nama": "Detonasi (Knocking / Ngelitik) Akibat Kerak Karbon",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "suara_kasar"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_akselerasi"},
+        {"object": "ronde", "attribute": "detail_gejala",  "op": "eq", "value": "ngelitik"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Detonasi (ngelitik/knocking) akibat penumpukan kerak karbon di ruang bakar atau nilai oktan bahan bakar di bawah rekomendasi"},
+      "cf": 0.84,
+      "alasan": "Kerak karbon yang membara memicu pembakaran dini (pre-ignition) sebelum busi memercik, menyebabkan tumbukan gelombang tekanan di ruang bakar saat motor digas.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R11",
+      "nama": "Konsumsi BBM Boros Akibat Filter Udara Tersumbat",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "eq", "value": "matic"},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "boros_bbm"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_akselerasi"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Hambatan aliran udara masuk (filter udara kotor) dan slip ringan pada puli transmisi CVT"},
+      "cf": 0.80,
+      "alasan": "ECU mencoba mempertahankan performa saat pasokan udara terhambat dengan menambah durasi semprotan injektor, sementara putaran puli yang slip membuang energi mesin sia-sia.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R12",
+      "nama": "Bebek/Sport Celah Busi Renggang saat Mesin Dingin",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "in", "value": ["bebek", "sport"]},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "susah_start"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "mesin_dingin"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Celah elektroda busi terlalu renggang atau choke manual/otomatis tidak membuka penuh"},
+      "cf": 0.82,
+      "alasan": "Pada motor bebek dan sport, celah busi melebihi 0.9mm menyulitkan percikan api menembus kerapatan udara dingin bertekanan kompresi.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R13",
+      "nama": "Bebek/Sport Brebet saat Akselerasi",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "in", "value": ["bebek", "sport"]},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "brebet"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_akselerasi"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Tekanan pompa bensin (fuel pump) melemah atau sensor posisi gas (TPS) tergores kotor"},
+      "cf": 0.83,
+      "alasan": "Saat grip gas dipuntir cepat, pembacaan bukaan katup gas oleh TPS terputus sesaat, membuat ECU salah menghitung kuantitas bahan bakar yang diinjeksikan.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R14",
+      "nama": "Fuel Pump Mengalami Vapor Lock / Overheat saat Mesin Panas",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "eq", "value": "matic"},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "mati_mendadak"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "mesin_panas"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Motor dinamo pompa bensin (fuel pump) melemah akibat suhu tinggi sehingga kehilangan tekanan saat panas"},
+      "cf": 0.85,
+      "alasan": "Dinamo fuel pump yang mulai aus resistansinya meningkat saat terpapar panas mesin dan bensin minim, menyebabkan pompa berhenti berputar mendadak.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R15",
+      "nama": "Gredek Mangkok CVT Slip Tarikan Berat",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "eq", "value": "matic"},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "tarikan_berat"},
+        {"object": "ronde", "attribute": "detail_gejala",  "op": "eq", "value": "gredek"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Slip berlebih pada kampas ganda dan mangkok kopling CVT akibat kontaminasi gram debu atau gemuk pelumas rembes"},
+      "cf": 0.84,
+      "alasan": "Sil puli belakang yang bocor halus dapat memercikkan pelumas ke mangkok CVT, memicu slip parah yang membuat motor bergetar keras dan lambat melaju.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R16",
+      "nama": "[KESELAMATAN] Klotok-Klotok Keras / Volume Oli Mesin Kering",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "suara_kasar"},
+        {"object": "ronde", "attribute": "detail_gejala",  "op": "eq", "value": "klotok_klotok"},
+        {"object": "ronde", "attribute": "lampu_indikator","op": "eq", "value": "ya"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Kerusakan fatal bearing kruk as (stang seher goyang) atau pompa oli gagal melumasi kepala silinder"},
+      "cf": 0.95,
+      "alasan": "Suara benturan logam keras beriringan dengan lampu peringatan oli/MIL menyala menandakan ketiadaan tekanan oli. Mengoperasikan mesin sedetik pun dapat merusak blok silinder.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R17",
+      "nama": "Asap Hitam Knalpot Akibat Campuran Bensin Terlalu Kaya",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "asap_knalpot"},
+        {"object": "ronde", "attribute": "detail_gejala",  "op": "eq", "value": "asap_hitam"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Pembakaran tidak sempurna akibat campuran bensin terlalu kaya (injektor bocor menetes atau filter udara sangat mampet)"},
+      "cf": 0.83,
+      "alasan": "Asap knalpot berwarna hitam pekat merupakan butiran karbon murni dari bensin yang tidak terbakar sempurna di ruang bakar.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R18",
+      "nama": "Sensor Suhu Mesin Lambat Merespons saat Dingin",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "eq", "value": "matic"},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "brebet"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "mesin_dingin"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Penyimpangan pembacaan sensor suhu mesin (ECT/EOT) atau kotoran pada throttle valve saluran idle"},
+      "cf": 0.79,
+      "alasan": "Sensor ECT yang kotor memberikan sinyal suhu mesin hangat lebih cepat dari aslinya, sehingga ECU terlalu cepat mengurangi suplai bensin saat mesin masih dingin.",
+      "status": "perlu_verifikasi_pakar"
+    },
+    {
+      "id": "R19",
+      "nama": "Tarikan Berat Akibat Lama Tidak Diservis",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",          "op": "eq", "value": "matic"},
+        {"object": "ronde", "attribute": "gejala_utama",        "op": "eq", "value": "tarikan_berat"},
+        {"object": "ronde", "attribute": "jarak_tempuh_servis", "op": "eq", "value": "lama_tidak_servis"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Penumpukan kerak karbon di throttle body dan degradasi viskositas oli gardan transmisi CVT"},
+      "cf": 0.82,
+      "alasan": "Motor matic yang melebihi 8.000 km tanpa servis CVT dan pembersihan throttle body akan mengalami hambatan mekanis bertumpuk di transmisi dan induksi udara.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R20",
+      "nama": "Lampu Malfungsi Mesin (MIL) Berkedip saat Start",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "susah_start"},
+        {"object": "ronde", "attribute": "lampu_indikator","op": "eq", "value": "ya"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Sistem diagnosa mandiri (OBD/ECU) mendeteksi kegagalan sinyal sensor vital (seperti sensor CKP atau TPS)"},
+      "cf": 0.88,
+      "alasan": "Kedipan MIL adalah kode diagnosis pabrikan yang menandakan ada sensor kelistrikan mesin yang terputus atau membaca di luar toleransi tegangan standar.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R21",
+      "nama": "Tindakan Darurat Bahaya Overheating Kritis [CHAIN dari R06/R07/R16]",
+      "if": [
+        {"object": "saran", "attribute": "diagnosis", "op": "in", "value": [
+          "Overheating kritis mesin akibat kegagalan sirkulasi air radiator atau oli mesin kering",
+          "Kerusakan fatal bearing kruk as (stang seher goyang) atau pompa oli gagal melumasi kepala silinder",
+          "Bahaya potensi kebocoran selang bahan bakar bertekanan tinggi (high pressure hose) atau seal injektor"
+        ]}
+      ],
+      "then": {
+        "object": "saran",
+        "attribute": "urgensi",
+        "value": "berhenti_sekarang"
+      },
+      "cf": 0.98,
+      "alasan": "Kondisi ini tergolong darurat kritis berbahaya. Melanjutkan perjalanan berisiko merusak mesin total atau memicu kebakaran. Pengendara harus berhenti di tempat aman dan menghubungi bantuan bengkel.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R22",
+      "nama": "Tindakan Rekomendasi Servis Berkala CVT / Komponen Kritis [CHAIN dari R02/R23/dll]",
+      "if": [
+        {"object": "saran", "attribute": "diagnosis", "op": "in", "value": [
+          "Keausan roller CVT (peyang) atau penipisan sabuk V-Belt transmisi otomatis",
+          "Kebocoran arus tegangan tinggi pada karet penutup cop busi (retak/longgar) atau cipratan air membasahi soket sensor TPS/injektor",
+          "Kebocoran arus tegangan tinggi pada cop/cangkok busi atau koil pengapian akibat rembesan air",
+          "Cangkok busi atau kabel koil terbias air hujan sehingga percikan api busi melemah dan tidak stabil",
+          "Keausan ring piston, dinding silinder, atau seal klep bocor sehingga oli mesin masuk ruang bakar",
+          "Rantai keteng (timing chain) kendur, lifter tensioner melemah, atau celah klep longgar dipicu penurunan viskositas oli",
+          "Slip berlebih pada kampas ganda dan mangkok kopling CVT akibat kontaminasi gram debu atau gemuk pelumas rembes",
+          "Air masuk ke rumah transmisi CVT lewat selang pernapasan memicu V-belt selip, atau kampas rem tromol kemasukan air (rem macet)",
+          "Motor dinamo pompa bensin (fuel pump) melemah akibat suhu tinggi sehingga kehilangan tekanan saat panas",
+          "Sistem diagnosa mandiri (OBD/ECU) mendeteksi kegagalan sinyal sensor vital (seperti sensor CKP atau TPS)",
+          "Saringan pompa bahan bakar (fuel suction filter) mampet total atau soket kabel kontak/massa kendur tergoncang",
+          "Motor kipas pendingin radiator elektrik (cooling fan) mati atau sensor thermo-switch tidak mengaktifkan kipas",
+          "Keausan kampas kopling manual (kopling selip) atau setelan kabel kopling terlalu kencang",
+          "Keausan ring piston, dinding silinder baret, atau campuran bahan bakar terlalu kaya sehingga knalpot mengeluarkan asap berlebih saat mesin bekerja berat",
+          "Seal batang klep aus atau sensor O2/injektor kotor sehingga pembakaran stasioner tidak sempurna dan memicu asap knalpot",
+          "Sistem pendinginan mesin tidak optimal akibat volume oli mesin menyusut, cairan radiator kurang, atau termostat macet saat mesin dipakai lama",
+          "Anomali pembacaan sensor suhu mesin (ECT/EOT) atau sirkulasi oli tersumbat sehingga mesin terasa cepat panas meski baru dijalankan atau kondisi hujan",
+          "Viskositas oli mesin sudah encer atau volume oli berkurang sehingga pelumasan noken as, klep, dan rantai keteng menurun saat suhu mesin tinggi",
+          "Roller CVT aus tidak rata, slider rumah roller longgar, atau rantai keteng mengendur saat putaran mesin dinaikkan",
+          "Rantai keteng (cam chain) kendur, tensioner melemah, celah klep longgar, atau rantai roda kering/kendur pada motor transmisi manual",
+          "Katup kontrol stasioner (ISC/IACV) kotor, celah klep terlalu rapat, atau tekanan awal pompa bensin lemah saat mesin belum mencapai suhu kerja",
+          "Koil pengapian/spul melemah saat panas, pompa bensin kehilangan tekanan, atau celah klep terlalu rapat sehingga kompresi bocor saat mesin panas",
+          "Tegangan aki melemah di bawah 12.4V, busi kotor/aus, atau sistem starter dan suplai bahan bakar tidak stabil saat dinyalakan ulang",
+          "Kebocoran kompresi ruang bakar saat panas (setelan klep terlalu rapat) atau dinamo starter berat akibat panas",
+          "Penurunan kinerja kumparan koil pengapian (resistansi melonjak) atau tekanan fuel pump drop saat panas",
+          "Saklar pengaman standar samping (side stand switch) korslet kemasukan air atau kelembaban tinggi pada ruang busi",
+          "Sirip radiator tersumbat kotoran tanah/lumpur atau volume cairan pendingin (coolant) di reservoir kurang",
+          "Tekanan pompa bensin (fuel pump) melemah atau sensor posisi gas (TPS) tergores kotor"
+        ]}
+      ],
+      "then": {
+        "object": "saran",
+        "attribute": "urgensi",
+        "value": "segera_periksa"
+      },
+      "cf": 0.88,
+      "alasan": "Kerusakan komponen memerlukan pemeriksaan dan penggantian di bengkel dalam waktu dekat agar tidak menimbulkan kerusakan berantai atau mogok di jalan.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R23",
+      "nama": "Brebet saat Hujan / Genangan Air (Matic - Vario, Beat, Scoopy, NMax, PCX, dll)",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "eq", "value": "matic"},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "brebet"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_hujan"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Kebocoran arus tegangan tinggi pada karet penutup cop busi (retak/longgar) atau cipratan air membasahi soket sensor TPS/injektor"},
+      "cf": 0.90,
+      "alasan": "Pada motor matic, posisi kepala silinder dan cangkok busi berada di bawah dek dekat cipratan roda depan. Bila karet pelindung cop busi telah getas atau penutup box filter udara rembes, air hujan menyebabkan kebocoran bunga api ke massa dan tarikan mesin langsung tersendat/brebet.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R24",
+      "nama": "Brebet saat Hujan (Bebek / Sport)",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "in", "value": ["bebek", "sport"]},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "brebet"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_hujan"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Cangkok busi atau kabel koil terbias air hujan sehingga percikan api busi melemah dan tidak stabil"},
+      "cf": 0.88,
+      "alasan": "Tetesan air hujan yang merembes ke leher busi membiaskan arus listrik sekunder dari koil ke blok mesin, memicu misfire (kegagalan pembakaran) berkala yang terasa sebagai gejala brebet.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R25",
+      "nama": "Brebet saat Mesin Panas (Koil atau Fuel Pump Drop)",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "brebet"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "mesin_panas"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Penurunan kinerja kumparan koil pengapian (resistansi melonjak) atau tekanan fuel pump drop saat panas"},
+      "cf": 0.84,
+      "alasan": "Komponen kelistrikan seperti koil pengapian dan dinamo rotak fuel pump yang mulai aus sering kali bekerja normal saat dingin, namun resistansinya membengkak drastis saat suhu mesin meningkat.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R26",
+      "nama": "Brebet saat Putaran Idle / Stasioner (Saluran ISC/IACV Kotor)",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "brebet"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_idle"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Katup pengatur stasioner (ISC / Idle Air Control Valve) macet tersumbat endapan jelaga karbon pada throttle body"},
+      "cf": 0.83,
+      "alasan": "Katup ISC mengatur suplai udara stasioner saat katup gas tertutup penuh. Jika jalurnya terganjal jelaga hitam, volume udara idle berfluktuasi dan mesin terasa bergetar tersendat.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R27",
+      "nama": "Susah Start saat Hujan / Lembab (Saklar Standar Samping / Cop Busi Basah)",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "susah_start"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_hujan"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Saklar pengaman standar samping (side stand switch) korslet kemasukan air atau kelembaban tinggi pada ruang busi"},
+      "cf": 0.87,
+      "alasan": "Air hujan yang membawa kotoran jalanan sering menggenang di saklar standar samping matic, membuat sensor mendeteksi standar masih diturunkan sehingga ECU memutus arus starter/pengapian.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R28",
+      "nama": "Susah Start saat Mesin Panas (Kompresi Bocor saat Memuai)",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "susah_start"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "mesin_panas"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Kebocoran kompresi ruang bakar saat panas (setelan klep terlalu rapat) atau dinamo starter berat akibat panas"},
+      "cf": 0.82,
+      "alasan": "Setelan celah klep yang terlalu rapat tidak menyisakan ruang muai saat mesin mencapai suhu kerja, sehingga payung klep tidak menutup rapat dan kompresi bocor.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R29",
+      "nama": "Mati Mendadak saat Putaran Idle / Lampu Merah (Matic)",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "eq", "value": "matic"},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "mati_mendadak"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_idle"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Putaran langsam terlalu rendah (idle screw tidak pas) atau sensor IACV gagal menjaga RPM stasioner"},
+      "cf": 0.84,
+      "alasan": "Saat tuas gas dilepas mendadak mendekati lampu merah, suplai udara tertutup rapat. Bila katup bypass idle tersumbat, mesin langsung kehilangan momentum dan padam.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R30",
+      "nama": "Mati Mendadak saat Akselerasi (Saringan Bahan Bakar Mampet Total)",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "mati_mendadak"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_akselerasi"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Saringan pompa bahan bakar (fuel suction filter) mampet total atau soket kabel kontak/massa kendur tergoncang"},
+      "cf": 0.86,
+      "alasan": "Permintaan debit bahan bakar melonjak saat akselerasi. Bila filter pampers di dalam tangki tertutup lumpur karat bensin, pasokan terputus seketika dan mesin mati total.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R31",
+      "nama": "Tarikan Berat saat Hujan / Genangan Air (V-Belt CVT Selip / Rem Basah)",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "eq", "value": "matic"},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "tarikan_berat"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_hujan"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Air masuk ke rumah transmisi CVT lewat selang pernapasan memicu V-belt selip, atau kampas rem tromol kemasukan air (rem macet)"},
+      "cf": 0.86,
+      "alasan": "Genangan air setinggi as roda berisiko masuk ke selang pembuangan CVT, melumasi permukaan kontak karet V-belt dan puli sehingga terjadi selip putaran ekstrem.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R32",
+      "nama": "Tarikan Berat saat Akselerasi (Bebek / Sport - Kampas Kopling Selip)",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "in", "value": ["bebek", "sport"]},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "tarikan_berat"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_akselerasi"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Keausan kampas kopling manual (kopling selip) atau setelan kabel kopling terlalu kencang"},
+      "cf": 0.87,
+      "alasan": "Suara raungan mesin meninggi saat digas namun laju motor lambat menandakan pelat gesek kopling sudah tipis dan tidak mampu mentransfer torsi ke transmisi.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R33",
+      "nama": "Tarikan Berat saat Mesin Panas (Oli Encer & Kampas CVT Selip Panas)",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "tarikan_berat"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "mesin_panas"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Penurunan viskositas oli mesin akibat panas berlebih dan pemuaian kampas kopling ganda yang licin"},
+      "cf": 0.81,
+      "alasan": "Panas berlebih membuat film oli terlalu encer sehingga gesekan komponen internal meningkat dan koefisien gesek sepatu kampas kopling menurun.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R34",
+      "nama": "Suara Kasar saat Mesin Dingin di Pagi Hari (Celah Klep Renggang)",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "suara_kasar"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "mesin_dingin"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Celah setelan katup (klep) terlalu renggang atau oli mesin belum bersirkulasi ke area kepala silinder"},
+      "cf": 0.83,
+      "alasan": "Bunyi tik-tik halus di bagian atas mesin saat baru dihidupkan berasal dari benturan rocker arm dengan batang klep sebelum oli bertekanan naik melumasi celah bebas.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R35",
+      "nama": "Suara Kasar saat Hujan (Bearing Roda / CVT Terbilas Air)",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "suara_kasar"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_hujan"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Pelumas grease bearing roda atau bearing pulley CVT terbilas air kotor sehingga bola bearing berdecit kasar"},
+      "cf": 0.82,
+      "alasan": "Karet seal penutup bearing yang getas memudahkan butiran pasir dan air merasuk, mengikis pelumas grease dan menimbulkan suara mendengung kasar saat roda berputar.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R36",
+      "nama": "Konsumsi BBM Boros saat Stasioner / Mesin Dingin (Sensor Oksigen / Cuk Error)",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "boros_bbm"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "in", "value": ["saat_idle", "mesin_dingin"]}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Sensor O2 (O2 Sensor) berkerak jelaga atau sistem auto-choke macet pada posisi terbuka"},
+      "cf": 0.80,
+      "alasan": "Sensor O2 yang terbungkus jelaga gagal mendeteksi gas buang sehingga ECU default pada safe mode dengan campuran bensin terlalu kaya secara terus-menerus.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R37",
+      "nama": "Kondensasi Uap Air Normal di Knalpot saat Pagi Hari (Mesin Dingin)",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "asap_knalpot"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "mesin_dingin"},
+        {"object": "ronde", "attribute": "detail_gejala",  "op": "eq", "value": "asap_putih"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Kondensasi uap air normal di dalam pipa knalpot saat udara dingin pagi hari (bukan kebocoran oli jika hilang setelah 3 menit)"},
+      "cf": 0.76,
+      "alasan": "Udara lembab di dalam knalpot mengembun di malam hari dan terdorong keluar sebagai asap putih tipis berbau uap air tawar saat mesin pertama kali dihidupkan.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R38",
+      "nama": "Mesin Panas / Overheat saat Akselerasi / Jalan Menanjak",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "mesin_panas"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_akselerasi"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Sirip radiator tersumbat kotoran tanah/lumpur atau volume cairan pendingin (coolant) di reservoir kurang"},
+      "cf": 0.85,
+      "alasan": "Beban kerja mesin saat akselerasi tinggi menghasilkan kalor berlipat ganda. Bila aliran angin lewat sirip radiator terhalang lempung kering, pelepasan panas gagal optimal.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R39",
+      "nama": "Mesin Panas saat Macet / Idle (Kipas Radiator Elektrik Mati)",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "mesin_panas"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_idle"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Motor kipas pendingin radiator elektrik (cooling fan) mati atau sensor thermo-switch tidak mengaktifkan kipas"},
+      "cf": 0.88,
+      "alasan": "Saat motor berhenti di kemacetan, tidak ada hembusan angin alami dari depan. Pendinginan sepenuhnya bergantung pada putaran kipas radiator elektrik otomatis.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R40",
+      "nama": "Tindakan Rekomendasi: Aman Lanjut Perjalanan & Rawat Berkala [CHAIN]",
+      "if": [
+        {"object": "saran", "attribute": "diagnosis", "op": "in", "value": [
+          "Penumpukan debu kampas kopling ganda di dalam mangkok CVT (gejala gredek tarikan awal)",
+          "Penyumbatan lubang injektor atau filter udara kotor sehingga pasokan bahan bakar dan udara terganggu saat gas dibuka",
+          "Penurunan percikan api busi (elektroda aus) atau tegangan aki melemah di bawah 12.4V",
+          "Celah elektroda busi terlalu renggang atau choke manual/otomatis tidak membuka penuh",
+          "Hambatan aliran udara masuk (filter udara kotor) dan slip ringan pada puli transmisi CVT",
+          "Kondensasi uap air normal di dalam pipa knalpot saat udara dingin pagi hari (bukan kebocoran oli jika hilang setelah 3 menit)",
+          "Celah setelan katup (klep) terlalu renggang atau oli mesin belum bersirkulasi ke area kepala silinder",
+          "Pelumas grease bearing roda atau bearing pulley CVT terbilas air kotor sehingga bola bearing berdecit kasar",
+          "Katup pengatur stasioner (ISC / Idle Air Control Valve) macet tersumbat endapan jelaga karbon pada throttle body",
+          "Putaran langsam terlalu rendah (idle screw tidak pas) atau sensor IACV gagal menjaga RPM stasioner",
+          "Penyimpangan pembacaan sensor suhu mesin (ECT/EOT) atau kotoran pada throttle valve saluran idle",
+          "Detonasi (ngelitik/knocking) akibat penumpukan kerak karbon di ruang bakar atau nilai oktan bahan bakar di bawah rekomendasi",
+          "Pembakaran tidak sempurna akibat campuran bensin terlalu kaya (injektor bocor menetes atau filter udara sangat mampet)",
+          "Penumpukan kerak karbon di throttle body dan degradasi viskositas oli gardan transmisi CVT",
+          "Kondensasi uap air pagi hari di knalpot atau seal klep mulai mengeras sehingga sedikit oli merembes saat mesin dingin",
+          "Filter udara kotor/lembab, sensor O2 menyimpang, atau tekanan ban kurang sehingga mesin membutuhkan suplai bahan bakar lebih banyak",
+          "Injektor/spuyer terlalu kaya, kampas kopling mulai selip sehingga RPM tinggi tanpa laju optimal, atau filter udara tersumbat",
+          "Setelan campuran udara-bahan bakar terlalu miskin saat mesin dingin, busi mulai lemah, atau sensor suhu mesin (ECT/EOT) kotor",
+          "Putaran stasioner (langsam) terlalu rendah, throttle body/karburator kotor, atau sensor CKP/busi mulai lemah saat mesin berhenti",
+          "Oli mesin terlalu kental/lama belum diganti, filter udara kotor, atau rem sedikit menyeret sehingga beban awal mesin terasa berat",
+          "Rantai roda kotor tercampur air lumpur, rem basah sedikit mengunci, atau percikan api busi terganggu kelembaban saat hujan",
+          "Penurunan viskositas oli mesin akibat panas berlebih dan pemuaian kampas kopling ganda yang licin",
+          "Sensor O2 (O2 Sensor) berkerak jelaga atau sistem auto-choke macet pada posisi terbuka"
+        ]}
+      ],
+      "then": {
+        "object": "saran",
+        "attribute": "urgensi",
+        "value": "aman_lanjut"
+      },
+      "cf": 0.80,
+      "alasan": "Kendaraan masih relatif aman untuk dikendarai melanjutkan perjalanan jarak wajar, namun jadwalkan pembersihan atau servis berkala saat ada waktu senggang.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R41",
+      "nama": "Asap Knalpot saat Mesin Dingin (Kondensasi / Seal Klep Awal)",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "asap_knalpot"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "mesin_dingin"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Kondensasi uap air pagi hari di knalpot atau seal klep mulai mengeras sehingga sedikit oli merembes saat mesin dingin"},
+      "cf": 0.78,
+      "alasan": "Saat mesin dingin di pagi hari, uap air dalam knalpot menguap menjadi asap tipis. Jika asap berwarna putih kebiruan dan berbau oli terbakar, menandakan karet seal klep mulai getas.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R42",
+      "nama": "Asap Knalpot saat Mesin Panas atau Akselerasi",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "asap_knalpot"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "in", "value": ["mesin_panas", "saat_akselerasi"]}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Keausan ring piston, dinding silinder baret, atau campuran bahan bakar terlalu kaya sehingga knalpot mengeluarkan asap berlebih saat mesin bekerja berat"},
+      "cf": 0.86,
+      "alasan": "Pada suhu kerja tinggi atau saat gas dibuka penuh, tekanan ruang bakar meningkat. Ring piston yang aus meloloskan oli (asap putih), sedangkan injektor/filter udara bermasalah memicu asap hitam pekat.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R43",
+      "nama": "Asap Knalpot saat Idle atau Hujan",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "asap_knalpot"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "in", "value": ["saat_idle", "saat_hujan"]}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Seal batang klep aus atau sensor O2/injektor kotor sehingga pembakaran stasioner tidak sempurna dan memicu asap knalpot"},
+      "cf": 0.80,
+      "alasan": "Saat langsam (kevakuman intake tinggi), seal klep yang aus mudah menghisap oli ke ruang bakar; pada kondisi lembab/hujan, uap air dan campuran kaya juga memperjelas asap knalpot.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R44",
+      "nama": "Mesin Cepat Panas saat Pemakaian Lama / Suhu Tinggi",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "mesin_panas"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "mesin_panas"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Sistem pendinginan mesin tidak optimal akibat volume oli mesin menyusut, cairan radiator kurang, atau termostat macet saat mesin dipakai lama"},
+      "cf": 0.87,
+      "alasan": "Penggunaan terus-menerus menuntut pelepasan kalor yang stabil melalui oli mesin dan sistem pendingin. Kekurangan oli atau coolant langsung memicu lonjakan suhu blok silinder.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R45",
+      "nama": "Indikasi Mesin Panas saat Mesin Dingin atau Hujan",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "mesin_panas"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "in", "value": ["mesin_dingin", "saat_hujan"]}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Anomali pembacaan sensor suhu mesin (ECT/EOT) atau sirkulasi oli tersumbat sehingga mesin terasa cepat panas meski baru dijalankan atau kondisi hujan"},
+      "cf": 0.79,
+      "alasan": "Sensor suhu yang korslet/lembab dapat memicu peringatan panas palsu, atau pompa oli yang tidak lancar membuat gesekan internal cepat menghasilkan panas berlebih.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R46",
+      "nama": "Suara Mesin Kasar saat Mesin Panas",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "suara_kasar"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "mesin_panas"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Viskositas oli mesin sudah encer atau volume oli berkurang sehingga pelumasan noken as, klep, dan rantai keteng menurun saat suhu mesin tinggi"},
+      "cf": 0.85,
+      "alasan": "Oli yang sudah melewati batas pakai kehilangan daya rekat film pelumas saat suhu tinggi, sehingga celah mekanis antar logam terdengar lebih berisik ketika mesin panas.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R47",
+      "nama": "Suara Kasar saat Akselerasi (Matic - CVT / Rantai Keteng)",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "eq", "value": "matic"},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "suara_kasar"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_akselerasi"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Roller CVT aus tidak rata, slider rumah roller longgar, atau rantai keteng mengendur saat putaran mesin dinaikkan"},
+      "cf": 0.84,
+      "alasan": "Saat gas ditarik, gaya sentrifugal mendorong roller dan rumah puli bergerak cepat. Slider yang kocak atau roller peyang menimbulkan bunyi berisik dari sisi kiri CVT.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R48",
+      "nama": "Suara Kasar saat Akselerasi atau Idle (Bebek / Sport)",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "in", "value": ["bebek", "sport"]},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "suara_kasar"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "in", "value": ["saat_akselerasi", "saat_idle"]}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Rantai keteng (cam chain) kendur, tensioner melemah, celah klep longgar, atau rantai roda kering/kendur pada motor transmisi manual"},
+      "cf": 0.83,
+      "alasan": "Pada motor bebek dan sport, suara kasar saat idle umumnya berasal dari rantai keteng/klep di kepala silinder, sedangkan saat akselerasi sering diperparah oleh rantai roda dan gir yang aus.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R49",
+      "nama": "BBM Boros saat Mesin Panas atau Hujan",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "boros_bbm"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "in", "value": ["mesin_panas", "saat_hujan"]}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Filter udara kotor/lembab, sensor O2 menyimpang, atau tekanan ban kurang sehingga mesin membutuhkan suplai bahan bakar lebih banyak"},
+      "cf": 0.78,
+      "alasan": "Hambatan aliran udara masuk atau pembacaan sensor O2 yang meleset memaksa ECU menyemprotkan bensin lebih banyak untuk mempertahankan tenaga mesin.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R50",
+      "nama": "BBM Boros saat Akselerasi (Bebek / Sport)",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "in", "value": ["bebek", "sport"]},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "boros_bbm"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_akselerasi"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Injektor/spuyer terlalu kaya, kampas kopling mulai selip sehingga RPM tinggi tanpa laju optimal, atau filter udara tersumbat"},
+      "cf": 0.81,
+      "alasan": "Pada motor manual, kopling yang mulai selip membuat pengendara memutar gas lebih dalam agar motor melaju, sehingga konsumsi bahan bakar meningkat tajam saat akselerasi.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R51",
+      "nama": "Mesin Brebet saat Mesin Dingin (Bebek / Sport)",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "in", "value": ["bebek", "sport"]},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "brebet"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "mesin_dingin"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Setelan campuran udara-bahan bakar terlalu miskin saat mesin dingin, busi mulai lemah, atau sensor suhu mesin (ECT/EOT) kotor"},
+      "cf": 0.80,
+      "alasan": "Saat mesin dingin dibutuhkan campuran bensin sedikit lebih kaya agar penguapan bahan bakar sempurna. Jika sensor suhu meleset atau busi kotor, pembakaran awal tersendat.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R52",
+      "nama": "Mesin Mati Mendadak saat Mesin Dingin",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "mati_mendadak"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "mesin_dingin"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Katup kontrol stasioner (ISC/IACV) kotor, celah klep terlalu rapat, atau tekanan awal pompa bensin lemah saat mesin belum mencapai suhu kerja"},
+      "cf": 0.82,
+      "alasan": "Saat mesin dingin, ISC seharusnya membuka lebih lebar untuk menjaga putaran langsam. Endapan karbon pada saluran udara idle membuat suplai udara tercekik dan mesin langsung mati.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R53",
+      "nama": "Mesin Mati Mendadak saat Mesin Panas (Bebek / Sport)",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "in", "value": ["bebek", "sport"]},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "mati_mendadak"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "mesin_panas"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Koil pengapian/spul melemah saat panas, pompa bensin kehilangan tekanan, atau celah klep terlalu rapat sehingga kompresi bocor saat mesin panas"},
+      "cf": 0.85,
+      "alasan": "Pemuaian logam saat suhu mesin tinggi memperkecil celah klep dan menaikkan hambatan lilitan koil/pompa bensin yang sudah lemah, menyebabkan mesin mendadak mati lalu bisa hidup kembali setelah dingin.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R54",
+      "nama": "Mesin Mati Mendadak saat Stasioner / Idle (Bebek / Sport)",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "in", "value": ["bebek", "sport"]},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "mati_mendadak"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_idle"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Putaran stasioner (langsam) terlalu rendah, throttle body/karburator kotor, atau sensor CKP/busi mulai lemah saat mesin berhenti"},
+      "cf": 0.81,
+      "alasan": "Ketika tuas gas dilepas penuh pada lampu merah, pasokan udara hanya melalui saluran langsam. Jika saluran kotor atau setelan idle terlalu kecil, mesin langsung padam.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R55",
+      "nama": "Tarikan Berat saat Mesin Dingin atau Idle",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "tarikan_berat"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "in", "value": ["mesin_dingin", "saat_idle"]}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Oli mesin terlalu kental/lama belum diganti, filter udara kotor, atau rem sedikit menyeret sehingga beban awal mesin terasa berat"},
+      "cf": 0.78,
+      "alasan": "Pada kondisi dingin, oli yang sudah kotor menjadi lebih pekat sehingga menghambat putaran awal mesin; rem cakram/tromol yang seret juga menambah beban gerak awal.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R56",
+      "nama": "Tarikan Berat saat Hujan (Bebek / Sport)",
+      "if": [
+        {"object": "ronde", "attribute": "tipe_motor",     "op": "in", "value": ["bebek", "sport"]},
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "tarikan_berat"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "eq", "value": "saat_hujan"}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Rantai roda kotor tercampur air lumpur, rem basah sedikit mengunci, atau percikan api busi terganggu kelembaban saat hujan"},
+      "cf": 0.80,
+      "alasan": "Air hujan dan pasir yang menempel di rantai roda serta kaliper rem meningkatkan gesekan mekanis, sementara kelembaban di cop busi menurunkan efisiensi tenaga pembakaran.",
+      "status": "terverifikasi"
+    },
+    {
+      "id": "R57",
+      "nama": "Motor Susah Start saat Idle atau Setelah Akselerasi",
+      "if": [
+        {"object": "ronde", "attribute": "gejala_utama",   "op": "eq", "value": "susah_start"},
+        {"object": "ronde", "attribute": "kondisi_muncul", "op": "in", "value": ["saat_akselerasi", "saat_idle"]}
+      ],
+      "then": {"object": "saran", "attribute": "diagnosis", "value": "Tegangan aki melemah di bawah 12.4V, busi kotor/aus, atau sistem starter dan suplai bahan bakar tidak stabil saat dinyalakan ulang"},
+      "cf": 0.82,
+      "alasan": "Kegagalan menyalakan mesin ulang umumnya dipicu drop tegangan aki saat starter elektrik ditekan, elektroda busi yang sudah aus, atau saringan pompa bensin mulai kotor.",
+      "status": "terverifikasi"
+    }
+  ]
+}

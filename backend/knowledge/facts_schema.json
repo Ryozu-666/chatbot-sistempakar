@@ -1,0 +1,85 @@
+{
+  "version": "1.0.0",
+  "description": "Skema atribut fakta yang valid untuk sistem pakar Pakar Diagnosis Mesin Motor",
+  "required_attributes": ["tipe_motor", "gejala_utama", "kondisi_muncul"],
+  "objects": {
+    "ronde": {
+      "description": "Fakta konteks kendaraan dan keluhan pengguna (OAV object='ronde')",
+      "attributes": {
+        "tipe_motor": {
+          "type": "string",
+          "required": true,
+          "allowed_values": ["matic", "bebek", "sport"]
+        },
+        "sistem_bahan_bakar": {
+          "type": "string",
+          "required": false,
+          "allowed_values": ["injeksi", "karburator"]
+        },
+        "gejala_utama": {
+          "type": "string",
+          "required": true,
+          "allowed_values": [
+            "susah_start",
+            "brebet",
+            "mati_mendadak",
+            "tarikan_berat",
+            "suara_kasar",
+            "boros_bbm",
+            "asap_knalpot",
+            "mesin_panas"
+          ]
+        },
+        "kondisi_muncul": {
+          "type": "string",
+          "required": true,
+          "allowed_values": [
+            "mesin_dingin",
+            "mesin_panas",
+            "saat_akselerasi",
+            "saat_idle",
+            "saat_hujan"
+          ]
+        },
+        "detail_gejala": {
+          "type": "string",
+          "required": false,
+          "allowed_values": [
+            "ngelitik",
+            "klotok_klotok",
+            "gredek",
+            "asap_putih",
+            "asap_hitam",
+            "bau_bensin",
+            "asap_pekat",
+            "tidak_ada"
+          ]
+        },
+        "lampu_indikator": {
+          "type": "string",
+          "required": false,
+          "allowed_values": ["ya", "tidak"]
+        },
+        "jarak_tempuh_servis": {
+          "type": "string",
+          "required": false,
+          "allowed_values": ["baru_servis", "jarak_sedang", "lama_tidak_servis"]
+        },
+        "kondisi_oli": {
+          "type": "string",
+          "required": false,
+          "allowed_values": ["baru_ganti", "lama", "tidak_tahu"]
+        }
+      }
+    },
+    "saran": {
+      "description": "Fakta hasil inferensi (kesimpulan sistem pakar, OAV object='saran')",
+      "attributes": {
+        "diagnosis": { "type": "string", "required": false, "allowed_values": null },
+        "urgensi":   { "type": "string", "required": false, "allowed_values": ["aman_lanjut", "segera_periksa", "berhenti_sekarang"] },
+        "tindakan":  { "type": "string", "required": false, "allowed_values": null },
+        "komponen":  { "type": "string", "required": false, "allowed_values": null }
+      }
+    }
+  }
+}

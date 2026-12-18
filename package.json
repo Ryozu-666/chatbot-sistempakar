@@ -1,0 +1,25 @@
+{
+  "name": "motodoctor-ai",
+  "version": "1.0.0",
+  "description": "MotoDoctorAI — Sistem Pakar Diagnosis Kerusakan Mesin Sepeda Motor Injeksi",
+  "scripts": {
+    "dev:backend": ".venv\\Scripts\\python.exe -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev": "concurrently -n \"BACKEND,FRONTEND\" -c \"blue,green\" \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "start": "concurrently -n \"BACKEND,FRONTEND\" -c \"blue,green\" \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "test:backend": ".venv\\Scripts\\python.exe -m pytest backend/tests/ -v",
+    "test:frontend": "npm --prefix frontend run test",
+    "test": "npm run test:backend && npm run test:frontend",
+    "ingest:pdf": "node prosesBukuManual.mjs",
+    "ingest:chroma": "node ingest.js"
+  },
+  "dependencies": {
+    "@langchain/community": "^1.1.29",
+    "@langchain/core": "^1.3.1",
+    "langchain": "^1.6.0",
+    "pdf-parse": "^2.4.5"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.6"
+  }
+}
